@@ -2,6 +2,9 @@
 // D. Singletary
 // 11/5/24
 // simulates a vehicle with multiple inheritance and a friend function
+// A. Williamson
+// 12/4/26
+// added the multiple inheritance, the constructor chain, and the friend function
 
 #include <iostream>
 using namespace std;
@@ -25,35 +28,35 @@ public:
 };
 
 // Derived class that should inherit from Engine and Body
-class Vehicle
-// *** add your code here to inherit from Engine and Body
+class Vehicle : public Engine, public Body
 {
 private:
     string model;
 
 public:
     // Constructor that initializes Engine, Body, and model
-    Vehicle(int hp, string type, string mdl)
-    // *** add your code here to call the constructors of Engine and Body
+    Vehicle(int hp, string type, string mdl) : Engine(hp), Body(type)
     {
         model = mdl;
     }
 
     // Friend function declaration to access private and protected members
-    // *** add your code here to declare a friend function
+    friend void displayVehicleDetails(const Vehicle & v);
 };
 
 // Friend function definition
-// *** add your code here to define a friend function named displayVehicleDetails
-// This function should take a const reference to a Vehicle object and display
-// the model, horsepower, and body type.
+void displayVehicleDetails(const Vehicle & v)
+{
+    cout << "Vehicle Model: " << v.model << endl;
+    cout << "Engine Horsepower: " << v.horsepower << " Body Type: " << v.body_type << endl;
+}
 
 int main() {
     // Create an object of the Vehicle class
     Vehicle car(150, "Sedan", "Toyota Camry");
 
     // Use the friend function to display vehicle details
-    // *** add your code here to call the friend function with the 'car' object
+    displayVehicleDetails(car);
 
     return 0;
 }
